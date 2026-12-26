@@ -1,0 +1,34 @@
+# More tests for 2013. Detect Squares
+# These run by themselves after the examples in the problem file pass.
+
+# Each one is (input, input, ..., expected answer).
+CASES = [
+    (['DetectSquares', 'count'], [[], [[0, 0]]], [None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'count'], [[], [[0, 0]], [[0, 0]], [[0, 0]], [[0, 0]]], [None, None, None, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'count'], [[], [[1, 1]], [[1, 3]], [[3, 1]], [[3, 3]]], [None, None, None, None, 1]),
+    (['DetectSquares', 'add', 'add', 'add', 'count'], [[], [[1, 1]], [[1, 3]], [[4, 1]], [[4, 3]]], [None, None, None, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'add', 'add', 'count'], [[], [[0, 1]], [[1, 0]], [[1, 1]], [[1, 1]], [[0, 1]], [[0, 0]]], [None, None, None, None, None, None, 4]),
+    (['DetectSquares', 'add', 'add', 'add', 'add', 'add', 'add', 'count'], [[], [[5, 5]], [[5, 6]], [[6, 5]], [[5, 4]], [[4, 5]], [[4, 4]], [[6, 6]]], [None, None, None, None, None, None, None, 1]),
+    (['DetectSquares', 'count', 'count', 'add', 'add', 'count', 'add', 'count'], [[], [[1, 0]], [[1, 0]], [[2, 0]], [[2, 1]], [[0, 2]], [[1, 0]], [[1, 0]]], [None, 0, 0, None, None, 0, None, 0]),
+    (['DetectSquares', 'add', 'count', 'add', 'count', 'add', 'count', 'add', 'count'], [[], [[1, 1]], [[1, 3]], [[1, 0]], [[1, 1]], [[0, 0]], [[1, 0]], [[1, 2]], [[0, 2]]], [None, None, 0, None, 0, None, 0, None, 0]),
+    (['DetectSquares', 'add', 'add', 'count', 'count', 'add', 'add', 'add', 'add', 'add', 'count', 'count', 'count', 'add', 'count'], [[], [[0, 2]], [[1, 2]], [[1, 0]], [[0, 2]], [[0, 2]], [[1, 1]], [[1, 1]], [[1, 3]], [[1, 0]], [[0, 1]], [[0, 2]], [[1, 1]], [[1, 1]], [[2, 0]]], [None, None, None, 0, 0, None, None, None, None, None, 4, 0, 0, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'count', 'add', 'count', 'count', 'count', 'add', 'count', 'count'], [[], [[1, 1]], [[1, 0]], [[0, 2]], [[0, 1]], [[1, 2]], [[2, 2]], [[1, 2]], [[0, 1]], [[0, 0]], [[0, 0]], [[2, 1]]], [None, None, None, None, 0, None, 0, 0, 1, None, 0, 0]),
+    (['DetectSquares', 'count', 'add', 'count', 'add', 'add', 'add', 'count', 'count'], [[], [[1, 3]], [[0, 1]], [[2, 1]], [[0, 1]], [[2, 0]], [[3, 0]], [[1, 0]], [[2, 2]]], [None, 0, None, 0, None, None, None, 0, 0]),
+    (['DetectSquares', 'add', 'count', 'count', 'add', 'add', 'count', 'count', 'add', 'add', 'add', 'add', 'count', 'add', 'count'], [[], [[1, 1]], [[2, 2]], [[1, 0]], [[1, 0]], [[2, 2]], [[2, 2]], [[1, 1]], [[0, 0]], [[1, 0]], [[1, 2]], [[1, 0]], [[2, 0]], [[2, 2]], [[2, 0]]], [None, None, 0, 0, None, None, 0, 0, None, None, None, None, 0, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'add', 'add', 'add', 'count', 'add', 'count'], [[], [[1, 2]], [[2, 2]], [[2, 0]], [[2, 2]], [[2, 1]], [[1, 2]], [[1, 1]], [[1, 1]], [[0, 0]]], [None, None, None, None, None, None, None, 4, None, 0]),
+    (['DetectSquares', 'add', 'count', 'add', 'add', 'count', 'count'], [[], [[2, 2]], [[2, 1]], [[1, 0]], [[2, 1]], [[0, 2]], [[1, 2]]], [None, None, 0, None, None, 0, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'count', 'count', 'add', 'add', 'add', 'add', 'count', 'add', 'add', 'count', 'count', 'count'], [[], [[1, 2]], [[2, 3]], [[0, 1]], [[2, 0]], [[2, 3]], [[1, 1]], [[0, 2]], [[1, 2]], [[3, 1]], [[2, 1]], [[1, 3]], [[2, 0]], [[2, 0]], [[2, 0]], [[1, 2]]], [None, None, None, None, 0, 0, None, None, None, None, 0, None, None, 0, 0, 1]),
+    (['DetectSquares', 'add', 'count', 'add', 'add', 'count', 'add', 'count', 'add', 'add', 'add', 'add', 'count', 'count', 'count'], [[], [[2, 2]], [[1, 0]], [[2, 0]], [[2, 1]], [[1, 0]], [[1, 2]], [[0, 2]], [[1, 0]], [[0, 1]], [[0, 2]], [[1, 2]], [[0, 0]], [[1, 2]], [[2, 0]]], [None, None, 0, None, None, 0, None, 0, None, None, None, None, 1, 0, 0]),
+    (['DetectSquares', 'count', 'add', 'count', 'add', 'add', 'count', 'add', 'count', 'add', 'count'], [[], [[0, 1]], [[1, 0]], [[0, 1]], [[0, 0]], [[0, 2]], [[3, 1]], [[2, 2]], [[0, 1]], [[0, 2]], [[1, 0]]], [None, 0, None, 0, None, None, 0, None, 0, None, 0]),
+    (['DetectSquares', 'add', 'count', 'count', 'count', 'count', 'count', 'add', 'count', 'count', 'count', 'add', 'add', 'count'], [[], [[0, 1]], [[3, 1]], [[1, 0]], [[1, 0]], [[1, 1]], [[3, 1]], [[2, 0]], [[0, 1]], [[3, 2]], [[1, 0]], [[2, 3]], [[3, 1]], [[2, 1]]], [None, None, 0, 0, 0, 0, 0, None, 0, 0, 0, None, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'count', 'add', 'add', 'count', 'add', 'count', 'count', 'count', 'add', 'count', 'count', 'count'], [[], [[0, 0]], [[2, 2]], [[2, 0]], [[2, 2]], [[2, 1]], [[1, 2]], [[1, 3]], [[0, 1]], [[0, 0]], [[0, 0]], [[2, 0]], [[2, 3]], [[2, 1]], [[1, 2]], [[0, 0]]], [None, None, None, None, 0, None, None, 0, None, 0, 0, 0, None, 0, 0, 0]),
+    (['DetectSquares', 'add', 'count', 'add', 'count', 'add', 'count', 'add', 'count', 'count'], [[], [[0, 0]], [[0, 2]], [[1, 0]], [[2, 1]], [[0, 2]], [[2, 2]], [[1, 1]], [[2, 3]], [[0, 1]]], [None, None, 0, None, 0, None, 0, None, 0, 1]),
+    (['DetectSquares', 'add', 'count', 'add', 'add', 'count', 'add', 'add', 'count'], [[], [[1, 0]], [[2, 1]], [[2, 0]], [[1, 1]], [[1, 0]], [[1, 1]], [[0, 1]], [[1, 2]]], [None, None, 0, None, None, 0, None, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'count', 'add', 'count', 'count', 'add', 'count', 'add', 'add', 'count', 'count', 'count'], [[], [[2, 2]], [[0, 0]], [[0, 0]], [[2, 2]], [[1, 0]], [[0, 2]], [[2, 2]], [[2, 0]], [[1, 2]], [[0, 0]], [[2, 2]], [[0, 1]], [[0, 1]], [[0, 2]]], [None, None, None, None, 0, None, 0, 0, None, 0, None, None, 0, 0, 6]),
+    (['DetectSquares', 'count', 'add', 'add', 'add', 'add', 'count', 'add', 'add', 'add', 'count', 'add', 'add', 'count', 'add', 'count'], [[], [[1, 1]], [[0, 2]], [[3, 0]], [[0, 0]], [[0, 0]], [[1, 1]], [[3, 1]], [[0, 0]], [[2, 2]], [[2, 2]], [[2, 1]], [[0, 2]], [[1, 3]], [[2, 1]], [[0, 0]]], [None, 0, None, None, None, None, 0, None, None, None, 0, None, None, 0, None, 0]),
+    (['DetectSquares', 'add', 'add', 'count', 'count', 'add', 'count', 'count', 'add', 'add', 'count', 'add', 'count'], [[], [[2, 2]], [[1, 0]], [[2, 2]], [[0, 0]], [[0, 1]], [[2, 1]], [[0, 1]], [[2, 1]], [[2, 3]], [[2, 2]], [[2, 0]], [[1, 1]]], [None, None, None, 0, 0, None, 0, 0, None, None, 0, None, 1]),
+    (['DetectSquares', 'add', 'add', 'add', 'count', 'add', 'add', 'add', 'add', 'add', 'count', 'add', 'count'], [[], [[2, 1]], [[1, 0]], [[0, 2]], [[0, 1]], [[1, 2]], [[0, 2]], [[2, 3]], [[2, 0]], [[3, 2]], [[2, 1]], [[2, 0]], [[1, 2]]], [None, None, None, None, 0, None, None, None, None, None, 0, None, 0]),
+    (['DetectSquares', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'add', 'count'], [[], [[0, 0]], [[0, 0]], [[0, 0]], [[1, 0]], [[0, 1]], [[2, 1]], [[0, 0]], [[2, 1]], [[1, 1]], [[3, 2]], [[2, 2]], [[1, 0]], [[2, 1]]], [None, None, None, None, None, None, None, None, None, None, None, None, None, 0]),
+]
+
+SPEED = []
